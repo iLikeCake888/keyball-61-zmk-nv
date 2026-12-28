@@ -13,6 +13,7 @@ static const struct {
 } layer_short_names[] = {
     {"FUNCTION", "FN"},
     {"HSCROLL", "HSCRL"},
+    {"BT CONN", "BT"},
 };
 
 static void copy_upper(const char *name, char *text, size_t size) {

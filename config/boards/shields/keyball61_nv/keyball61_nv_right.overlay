@@ -6,3 +6,39 @@
  */
 
 #include "../keyball61_ble/keyball61_ble_right.overlay"
+
+/*
+ * The included overlay numbers its layers for keyball61.keymap. This shield has
+ * its own keymap (config/keyball61_nv.keymap): MOUSE 4, SCROLL 5, SNIPE 6.
+ */
+
+#include <input/processors/scaler.dtsi>
+
+&trackball {
+    scroll-layers = <5>;
+};
+
+&zip_temp_layer {
+    // Keys that leave the MOUSE layer on: the mouse buttons (31 32 33 46 47),
+    // modifiers for modifier-clicks (36 49 50 51 52) and the layer keys
+    // (53 54 59 60). Any other key drops it and types as usual.
+    excluded-positions = <31 32 33 36 46 47 49 50 51 52 53 54 59 60>;
+};
+
+/ {
+  trackball_listener {
+    input-processors = <&zip_pointer_accel>, <&zip_temp_layer 4 700>;
+
+    /delete-node/ hscroll_layer_config;
+
+    scroll_layer_config {
+      layers = <5>;
+    };
+
+    // A third of the normal slow-aim speed (0.75x), with no acceleration
+    snipe_layer_config {
+      layers = <6>;
+      input-processors = <&zip_xy_scaler 1 4>;
+    };
+  };
+};

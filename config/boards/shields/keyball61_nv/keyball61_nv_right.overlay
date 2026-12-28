@@ -18,6 +18,15 @@
     scroll-layers = <5>;
 };
 
+&zip_pointer_accel {
+    // Cake's pick, tried on macOS and Windows on 2026-12-28. The earlier
+    // firmware ran at a flat 300 CPI, which is 429 here at 700 CPI: this is a
+    // little slower for aiming and up to 1.6 times that on fast rolls.
+    // Too fast: 750-3500 (upstream) and 500-2300.
+    low-factor = <350>;
+    high-factor = <700>;
+};
+
 &zip_temp_layer {
     // Keys that leave the MOUSE layer on: the mouse buttons (31 32 33 46 47),
     // modifiers for modifier-clicks (36 49 50 51 52) and the layer keys
@@ -35,10 +44,10 @@
       layers = <5>;
     };
 
-    // A third of the normal slow-aim speed (0.75x), with no acceleration
+    // About a third of the normal slow-aim speed (0.35x), with no acceleration
     snipe_layer_config {
       layers = <6>;
-      input-processors = <&zip_xy_scaler 1 4>;
+      input-processors = <&zip_xy_scaler 1 8>;
     };
   };
 };

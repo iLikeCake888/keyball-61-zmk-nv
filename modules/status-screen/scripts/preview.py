@@ -42,7 +42,7 @@ def build_and_run(work, defines, layout):
     stub.mkdir(parents=True, exist_ok=True)
     (stub / 'util.h').write_text(UTIL_STUB)
     binary = work / f'preview-{layout}'
-    sources = [SRC / 'draw.c', SRC / 'glyphs.c', SRC / 'layout_common.c', SRC / layout,
+    sources = [SRC / 'draw.c', SRC / 'glyphs.c', SRC / 'layout_common.c', SRC / 'typing_speed.c', SRC / layout,
                MODULE / 'scripts' / 'preview.c']
     subprocess.run(['cc', '-std=c11', '-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter',
                     *defines, f'-I{work / "include"}', f'-I{SRC}',

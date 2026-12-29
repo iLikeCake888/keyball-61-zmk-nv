@@ -153,4 +153,15 @@ void draw_big_percent_scaled(uint8_t level, int y, int scale) {
     draw_text_scaled("%", x + digits_w + 2 * scale, y + 4 * scale, scale, true);
 }
 
+void draw_big_number_scaled(uint8_t number, int y, int scale) {
+    char digits[4];
+    int n = snprintf(digits, sizeof(digits), "%u", number);
+
+    // The last digit's pitch includes a gap that isn't drawn
+    int x = (SCREEN_W - (n * BIG_PITCH - 1) * scale) / 2;
+    for (int i = 0; i < n; i++) {
+        draw_glyph_scaled(big_digits[digits[i] - '0'], x + i * BIG_PITCH * scale, y, scale, true);
+    }
+}
+
 void draw_big_percent(uint8_t level, int y) { draw_big_percent_scaled(level, y, 1); }

@@ -11,6 +11,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "typing_speed.h"
+
 // Held modifiers, either side's key
 #define STATUS_MOD_CTL (1U << 0)
 #define STATUS_MOD_OPT (1U << 1)
@@ -35,7 +37,11 @@ struct central_status {
     // NULL or empty when the layer has no name
     const char *layer_name;
     uint8_t layer_index;
+    // Shown on the OLED only
     uint8_t mods;
+    // Shown on the nice!view only
+    struct typing_speed speed;
+    bool caps_lock;
 };
 
 struct peripheral_status {

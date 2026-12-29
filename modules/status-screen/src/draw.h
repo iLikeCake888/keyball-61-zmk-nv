@@ -46,3 +46,5 @@ void draw_header(const char *label, int y, const char *right, bool bolt);
 // A battery level in big digits with a small %, centred
 void draw_big_percent(uint8_t level, int y);
 void draw_big_percent_scaled(uint8_t level, int y, int scale);
+// A plain number in the same big digits, centred
+void draw_big_number_scaled(uint8_t number, int y, int scale);

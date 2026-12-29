@@ -9,13 +9,15 @@
  *   BLUETOOTH     the profile, alone while linked, else n SRCH or n PAIR /
  *   or USB        WIRED
  *   LAYER         highest active layer's name
- *   MODS          2x2 grid of the Mac modifier symbols, a cell lit while held
+ *   WPM           typing speed, big, over a graph of the last half minute
+ *   CAPS LOCK     lit while the computer has caps lock on, else an outline
  *
  * Left half:
  *   BATTERY       this half's battery, big; a big bolt while charging
  *   LINK          OK or LOST
  *   LAYER         the right half's layer, -- until it arrives
- *   MODS          the right half's MODS grid
+ *   MODS          2x2 grid of the Mac modifier symbols, a cell lit while the
+ *                 right half reports it held
  */
 
 #include <stdio.h>
@@ -116,12 +118,49 @@ static void draw_mods(uint8_t mods, int y) {
     }
 }
 
+// Fills the space between the digits and the caps lock bar, above a baseline
+#define GRAPH_TOP (VALUE_Y(FOURTH_Y) + 18 + 4)
+#define GRAPH_BASE (CAPS_Y - 5)
+#define BAR_W 3
+#define BAR_PITCH 4
+// Full height, unless a bar is faster still
+#define GRAPH_MIN_FULL_WPM 60
+
+#define CAPS_Y (SCREEN_H - HEADER_H)
+
+static void draw_speed(const struct typing_speed *speed, int y) {
+    draw_header("WPM", y, NULL, false);
+    draw_big_number_scaled(speed->wpm, VALUE_Y(y), 2);
+
+    int full = GRAPH_MIN_FULL_WPM;
+    for (int i = 0; i < TYPING_SPEED_BARS; i++) {
+        full = MAX(full, speed->bars[i]);
+    }
+
+    int left = (SCREEN_W - (TYPING_SPEED_BARS * BAR_PITCH - (BAR_PITCH - BAR_W))) / 2;
+    for (int i = 0; i < TYPING_SPEED_BARS; i++) {
+        int h = DIV_ROUND_UP(speed->bars[i] * (GRAPH_BASE - GRAPH_TOP), full);
+        draw_rect(left + i * BAR_PITCH, GRAPH_BASE - h, BAR_W, h, true);
+    }
+    draw_rect(0, GRAPH_BASE, SCREEN_W, 1, true);
+}
+
+static void draw_caps_lock(bool on) {
+    if (on) {
+        draw_header("CAPS LOCK", CAPS_Y, NULL, false);
+    } else {
+        draw_frame(0, CAPS_Y, SCREEN_W, HEADER_H, true);
+        draw_text_centered("CAPS OFF", CAPS_Y + (HEADER_H - 5) / 2, true);
+    }
+}
+
 void layout_central(const struct central_status *status) {
     draw_battery(status->battery, status->charging);
     draw_output(status, SECOND_Y);
     // This half always knows its layer: "" shows an unnamed layer's index
     draw_layer(status->layer_name ? status->layer_name : "", status->layer_index, THIRD_Y);
-    draw_mods(status->mods, FOURTH_Y);
+    draw_speed(&status->speed, FOURTH_Y);
+    draw_caps_lock(status->caps_lock);
 }
 
 void layout_peripheral(const struct peripheral_status *status) {

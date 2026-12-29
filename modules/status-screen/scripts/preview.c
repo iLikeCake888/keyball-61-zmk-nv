@@ -36,6 +36,7 @@ int main(void) {
                                 .profile = 1,
                                 .layer_name = "MAIN",
                                 .mods = 0,
+                                .speed = {64, {0, 8, 22, 35, 31, 44, 52, 49, 58, 55, 41, 47, 62, 58, 50, 60, 64}},
                             });
     central("right-mods", (struct central_status){
                               .battery = 100,
@@ -44,6 +45,8 @@ int main(void) {
                               .output = STATUS_OUTPUT_USB,
                               .layer_name = "HSCROLL",
                               .mods = STATUS_MOD_CMD | STATUS_MOD_SFT,
+                              .speed = {112, {60, 75, 90, 82, 70, 40, 12, 0, 0, 15, 48, 80, 96, 104, 99, 110, 112}},
+                              .caps_lock = true,
                           });
     central("right-search", (struct central_status){
                                 .battery = 9,
